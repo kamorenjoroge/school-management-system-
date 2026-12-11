@@ -38,7 +38,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     let initial: AppData;
     try {
       const raw = localStorage.getItem(KEY);
-      initial = raw ? (JSON.parse(raw) as AppData) : createSeed();
+    // merge with seed so new modules (e.g. library) appear for existing saved data
+initial = raw ? ({ ...createSeed(), ...(JSON.parse(raw) as Partial<AppData>) } as AppData) : createSeed();
     } catch {
       initial = createSeed();
     }

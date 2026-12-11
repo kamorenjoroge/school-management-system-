@@ -33,13 +33,15 @@ export type Permission =
   | "reports.view"
   | "settings.school"
   | "settings.appearance"
+    | "library.manage" // add books, issue & receive returns
+  | "library.view"   // browse catalogue, see own / children's loans
   | "settings.reset";
 
 const ALL: Permission[] = [
   "dashboard.view", "learners.view", "learners.admit", "staff.view", "staff.manage",
   "academics.view", "academics.manage", "subjects.manage", "marks.approve", "results.viewAll",
   "attendance.viewAll", "fees.collect", "fees.viewAll", "fees.manageStructure",
-  "notices.send", "notices.view", "reports.view", "settings.school", "settings.appearance", "settings.reset",
+  "notices.send", "notices.view", "reports.view", "settings.school", "settings.appearance", "settings.reset", "library.manage", "library.view"
 ];
 
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
@@ -48,7 +50,7 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "dashboard.view", "learners.view", "learners.admit", "staff.view", "staff.manage",
     "academics.view", "academics.manage", "subjects.manage", "marks.approve", "results.viewAll",
     "attendance.viewAll", "fees.viewAll", "notices.send", "notices.view", "reports.view",
-    "settings.appearance",
+    "settings.appearance", "library.manage", "library.view"
   ],
   secretary: [
     "dashboard.view", "learners.view", "learners.admit", "staff.view", "staff.manage",
@@ -58,11 +60,11 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   ],
   teacher: [
     "dashboard.view", "academics.view", "marks.enter", "results.viewOwnClasses",
-    "attendance.mark", "homework.manage", "notices.view", "settings.appearance",
+    "attendance.mark", "homework.manage", "notices.view", "settings.appearance", "library.manage", "library.view"
   ],
   parent: [
     "dashboard.view", "results.viewChildren", "homework.viewChildren", "fees.viewChildren",
-    "fees.payOnline", "notices.view", "settings.appearance",
+    "fees.payOnline", "notices.view", "settings.appearance","library.manage", "library.view"
   ],
 };
 
@@ -96,6 +98,7 @@ export const NAV: NavItem[] = [
   { href: "/results", label: "Results", icon: "chart", perms: ["results.viewAll", "results.viewOwnClasses", "results.viewChildren"] },
   { href: "/attendance", label: "Attendance", icon: "check", perms: ["attendance.mark", "attendance.viewAll"] },
   { href: "/homework", label: "Assignments", icon: "clipboard", perms: ["homework.manage", "homework.viewChildren"] },
+    { href: "/library", label: "Library", icon: "book", perms: ["library.view"] },
   { href: "/fees", label: "Fees", icon: "wallet", perms: ["fees.viewAll", "fees.viewChildren"] },
   { href: "/notices", label: "Notices", icon: "bell", perms: ["notices.view"] },
   { href: "/reports", label: "Reports & KEMIS", icon: "file", perms: ["reports.view"] },

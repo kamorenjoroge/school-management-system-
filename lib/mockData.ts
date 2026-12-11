@@ -1,5 +1,5 @@
 import type {
-  AppData, Assessment, AttendanceRecord, FeeItem, Grade, Guardian, Homework, Learner, Mark,
+  AppData, Assessment, Book, BookLoan, AttendanceRecord, FeeItem, Grade, Guardian, Homework, Learner, Mark,
   MarkSubmission, Notice, Payment, Staff, Stream, Subject, TeachingAssignment, User,
 } from "./types";
 
@@ -280,6 +280,57 @@ export function createSeed(): AppData {
     { id: "u-par", name: "Mary Wanjiku Kamau", role: "parent", email: "mary.wanjiku@gmail.com", guardianId: "g0" },
   ];
 
+    // ---------- Library ----------
+  const books: Book[] = [
+    // Course books
+    { id: "b1", title: "Mathematics Learner's Book Grade 7", author: "KLB Editorial Team", publisher: "Kenya Literature Bureau (KLB)", year: 2023, subjectId: "MAT", category: "Course Book", isbn: "978-9966-10-001-7", copies: 45, shelf: "A1" },
+    { id: "b2", title: "Mathematics Learner's Book Grade 8", author: "KLB Editorial Team", publisher: "Kenya Literature Bureau (KLB)", year: 2024, subjectId: "MAT", category: "Course Book", isbn: "978-9966-10-002-4", copies: 40, shelf: "A1" },
+    { id: "b3", title: "English Learner's Book Grade 7", author: "Longhorn Editorial Team", publisher: "Longhorn Publishers", year: 2023, subjectId: "ENG", category: "Course Book", isbn: "978-9966-36-010-2", copies: 42, shelf: "A2" },
+    { id: "b4", title: "Kiswahili Kitabu cha Mwanafunzi Gredi 8", author: "Moran Editorial Team", publisher: "Moran Publishers", year: 2024, subjectId: "KIS", category: "Course Book", isbn: "978-9966-63-021-5", copies: 38, shelf: "A2" },
+    { id: "b5", title: "Integrated Science Learner's Book Grade 9", author: "Oxford Editorial Team", publisher: "Oxford University Press (EA)", year: 2025, subjectId: "ISC", category: "Course Book", isbn: "978-0-19-573101-8", copies: 36, shelf: "A3" },
+    { id: "b6", title: "Social Studies Learner's Book Grade 7", author: "KLB Editorial Team", publisher: "Kenya Literature Bureau (KLB)", year: 2023, subjectId: "SST", category: "Course Book", copies: 40, shelf: "A4" },
+    { id: "b7", title: "Pre-Technical Studies Learner's Book Grade 8", author: "Mentor Editorial Team", publisher: "Mentor Publishers", year: 2024, subjectId: "PTS", category: "Course Book", copies: 30, shelf: "A5" },
+    { id: "b8", title: "Agriculture and Nutrition Learner's Book Grade 9", author: "Longhorn Editorial Team", publisher: "Longhorn Publishers", year: 2025, subjectId: "AGN", category: "Course Book", copies: 30, shelf: "A5" },
+    { id: "b9", title: "CRE Learner's Book Grade 7", author: "KLB Editorial Team", publisher: "Kenya Literature Bureau (KLB)", year: 2023, subjectId: "REL", category: "Course Book", copies: 35, shelf: "A6" },
+    { id: "b10", title: "Creative Arts and Sports Learner's Book Grade 8", author: "Oxford Editorial Team", publisher: "Oxford University Press (EA)", year: 2024, subjectId: "CAS", category: "Course Book", copies: 28, shelf: "A6" },
+    // Storybooks / novels
+    { id: "b11", title: "Chozi la Heri", author: "Assumpta K. Matei", publisher: "Moran Publishers", year: 2016, subjectId: "KIS", category: "Storybook", copies: 12, shelf: "C1" },
+    { id: "b12", title: "Weep Not, Child", author: "Ngũgĩ wa Thiong'o", publisher: "East African Educational Publishers", year: 1964, subjectId: "ENG", category: "Storybook", copies: 10, shelf: "C1" },
+    { id: "b13", title: "The River and the Source", author: "Margaret A. Ogola", publisher: "Focus Publishers", year: 1994, subjectId: "ENG", category: "Storybook", copies: 8, shelf: "C2" },
+    { id: "b14", title: "Blossoms of the Savannah", author: "H. R. Ole Kulet", publisher: "Longhorn Publishers", year: 2008, subjectId: "ENG", category: "Storybook", copies: 8, shelf: "C2" },
+    { id: "b15", title: "Things Fall Apart", author: "Chinua Achebe", publisher: "Heinemann", year: 1958, subjectId: "ENG", category: "Storybook", copies: 6, shelf: "C3" },
+    // Reference & teachers' guides
+    { id: "b16", title: "Kamusi ya Kiswahili Sanifu", author: "TUKI", publisher: "Oxford University Press (EA)", year: 2013, subjectId: "KIS", category: "Reference", copies: 6, shelf: "R1" },
+    { id: "b17", title: "Oxford Advanced Learner's Dictionary", author: "A. S. Hornby", publisher: "Oxford University Press", year: 2020, subjectId: "ENG", category: "Reference", copies: 6, shelf: "R1" },
+    { id: "b18", title: "Atlas for Kenya Junior Schools", author: "Longhorn Editorial Team", publisher: "Longhorn Publishers", year: 2022, subjectId: "SST", category: "Reference", copies: 10, shelf: "R2" },
+    { id: "b19", title: "Mathematics Teacher's Guide Grade 7", author: "KLB Editorial Team", publisher: "Kenya Literature Bureau (KLB)", year: 2023, subjectId: "MAT", category: "Teacher's Guide", copies: 3, shelf: "T1" },
+    { id: "b20", title: "Integrated Science Teacher's Guide Grade 9", author: "Oxford Editorial Team", publisher: "Oxford University Press (EA)", year: 2025, subjectId: "ISC", category: "Teacher's Guide", copies: 2, shelf: "T1" },
+  ];
+
+  // dates relative to today so there is always some overdue demo data
+  const ago = (n: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() - n);
+    return d.toISOString().slice(0, 10);
+  };
+  const loans: BookLoan[] = [
+    // Mary's children (parent demo): Faith (l40) overdue, Brian (l0) active + one returned
+    { id: "ln1", bookId: "b11", borrowerType: "learner", borrowerId: "l40", borrowedOn: ago(20), dueOn: ago(6), issuedBy: "Faith Wambui Njoroge" },
+    { id: "ln2", bookId: "b3", borrowerType: "learner", borrowerId: "l0", borrowedOn: ago(5), dueOn: ago(-9), issuedBy: "Faith Wambui Njoroge" },
+    { id: "ln3", bookId: "b1", borrowerType: "learner", borrowerId: "l0", borrowedOn: ago(60), dueOn: ago(46), returnedOn: ago(47), condition: "Good", issuedBy: "Faith Wambui Njoroge" },
+    // Other learners
+    { id: "ln4", bookId: "b12", borrowerType: "learner", borrowerId: "l45", borrowedOn: ago(25), dueOn: ago(11), issuedBy: "Faith Wambui Njoroge" },
+    { id: "ln5", bookId: "b13", borrowerType: "learner", borrowerId: "l50", borrowedOn: ago(8), dueOn: ago(-6), issuedBy: "Faith Wambui Njoroge" },
+    { id: "ln6", bookId: "b14", borrowerType: "learner", borrowerId: "l36", borrowedOn: ago(3), dueOn: ago(-11), issuedBy: "Faith Wambui Njoroge" },
+    { id: "ln7", bookId: "b5", borrowerType: "learner", borrowerId: "l47", borrowedOn: ago(30), dueOn: ago(16), returnedOn: ago(10), condition: "Damaged", issuedBy: "Faith Wambui Njoroge" },
+    { id: "ln8", bookId: "b18", borrowerType: "learner", borrowerId: "l20", borrowedOn: ago(2), dueOn: ago(-5), issuedBy: "Faith Wambui Njoroge" },
+    { id: "ln9", bookId: "b2", borrowerType: "learner", borrowerId: "l27", borrowedOn: ago(18), dueOn: ago(4), issuedBy: "Faith Wambui Njoroge" },
+    // Teachers
+    { id: "ln10", bookId: "b19", borrowerType: "staff", borrowerId: "t1", borrowedOn: ago(40), dueOn: ago(-50), issuedBy: "Faith Wambui Njoroge" },
+    { id: "ln11", bookId: "b20", borrowerType: "staff", borrowerId: "t7", borrowedOn: ago(40), dueOn: ago(-50), issuedBy: "Faith Wambui Njoroge" },
+    { id: "ln12", bookId: "b17", borrowerType: "staff", borrowerId: "t2", borrowedOn: ago(12), dueOn: ago(2), issuedBy: "Faith Wambui Njoroge" },
+  ];
+
   return {
     version: 1,
     settings: {
@@ -323,6 +374,8 @@ export function createSeed(): AppData {
     attendance,
     homework,
     notices,
+    books,
+    loans,
     users,
     currentUserId: null,
   };

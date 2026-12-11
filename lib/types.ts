@@ -87,6 +87,36 @@ export interface Mark {
   score: number;
 }
 
+/* ---------------- Library ---------------- */
+export type BookCategory = "Course Book" | "Set Book" | "Storybook" | "Reference" | "Teacher's Guide";
+
+export interface Book {
+  id: string;
+  title: string;
+  author: string;
+  publisher: string;
+  year: number;
+  subjectId?: string; // links to Subject.id (ENG, KIS, MAT...)
+  category: BookCategory;
+  isbn?: string;
+  copies: number; // total copies the school owns
+  shelf: string; // e.g. "A3"
+}
+
+export type BorrowerType = "learner" | "staff";
+
+export interface BookLoan {
+  id: string;
+  bookId: string;
+  borrowerType: BorrowerType;
+    borrowerId: string; // Learner.id or Staff.id
+  copyNo?: string; // e.g. "MAT7/014" – the number written/stamped inside the book
+  borrowedOn: string;
+  dueOn: string;
+  returnedOn?: string;
+  condition?: "Good" | "Damaged" | "Lost";
+  issuedBy: string;
+}
 export type SubmissionStatus = "draft" | "submitted" | "approved";
 export interface MarkSubmission {
   streamId: string;
@@ -206,6 +236,8 @@ export interface AppData {
   attendance: AttendanceRecord[];
   homework: Homework[];
   notices: Notice[];
+  books: Book[];
+  loans: BookLoan[];
   users: User[];
   currentUserId: string | null;
 }
